@@ -121,7 +121,7 @@ validated clinically, and its absolute MMSE estimates do not transfer across coh
 
 ## Notes
 
-Parts of the analysis and plotting code were drafted with AI assistants (Claude and ChatGPT), as stated in the paper's
+Parts of the analysis were drafted with AI assistant (ChatGPT), as stated in the paper's
 acknowledgment; the authors ran and checked all of it.
 
 Code is released under the MIT License. If you use the code, the overlap audit or the checklist, please cite the paper
