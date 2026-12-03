@@ -41,7 +41,7 @@ with the code here.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Python 3.10
-pip install -r requirements.txt                         # or requirements-lock.txt for the exact environment
+pip install -r requirements.txt
 pip install -e .                                        # makes `import mmse_xcohort` work everywhere
 python -m spacy download en_core_web_sm
 ollama pull llama3.1:8b                                 # only for the LLM ratings
@@ -51,6 +51,9 @@ python scripts/demo_synthetic.py                        # audit, training and ev
 ```
 
 The tests and the demo also run on every push (`.github/workflows/tests.yml`).
+
+`requirements.txt` is the installation file. `environment-original.txt` records every package version in the
+environment used for the paper (Windows, Anaconda, CUDA 12.1); it is an archival record, not an installation file.
 
 A GPU is needed for feature extraction and the refits (about 2–10 minutes per refit on one GPU). Applying the frozen
 model to stored features runs on a CPU.

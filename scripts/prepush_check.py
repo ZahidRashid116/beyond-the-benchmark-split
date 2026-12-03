@@ -15,6 +15,7 @@ CHECKS = {
     "Windows path": re.compile(r"[A-Za-z]:\\\\?(?:Users|Research)", re.I),
     "ADReSSo ID": re.compile(r"\badrs(?:o|dt|p|pt)\d{1,4}\b", re.I),
     "Pitt ID": re.compile(r"\b\d{3}-\d\b"),
+    "local package path": re.compile(" @ " + "file:", re.I),     # split so this line does not match itself
 }
 ALLOW_ID_FILES = {"prepush_check.py", "sanitize_refit_json.py", "test_overlap_audit.py", ".gitignore"}
 DATA_SUFFIXES = {".wav", ".mp3", ".flac", ".cha"}

@@ -14,8 +14,10 @@ included in this repository. They are covered by the data-use agreements of the 
 The overlap audit produces lists that link ADReSSo files to Pitt participants, and the masks of the Pitt subsets used in
 the paper. ADReSSo was released without Pitt identifiers, so these lists are shared only with verified DementiaBank
 members, on request to the corresponding author. The same applies to the per-participant predictions behind the tables.
-With data access, everything can also be regenerated with `notebooks/analysis.ipynb` and
-`src/mmse_xcohort/overlap_audit.py`.
+With authorized data access, the overlap audit and the four-group reference model can be regenerated with the released
+code (`src/mmse_xcohort/overlap_audit.py` and the scripts in `scripts/`). Exact reproduction of the historical
+five-group model needs the original cached features, because some of them (wav2vec2, linguistic and pause features of
+ADReSSo) came from earlier development code that is not part of this release (see the README).
 
 ## Folder layout expected by the notebook
 
