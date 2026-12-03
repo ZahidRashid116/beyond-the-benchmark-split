@@ -13,7 +13,15 @@ Steps, as in the paper:
   4. attention-fusion network, 20 seeds averaged;
   5. ensemble weights by grid search on out-of-fold predictions (5-fold attention with 5 seeds per
      fold, leave-one-out ridge branches).
-``fold_scalers=True`` refits the group scalers inside every validation fold of steps 3 and 5.
+
+Two options make the validation folds stricter than in the paper, and the first is on by default:
+  ``fold_scalers=True``  refits the group scalers inside every validation fold of steps 3 and 5. The
+                         paper fitted them once on the training partition; ``fold_scalers=False``
+                         reproduces that (and the notebook's ``fit_A2``) exactly. On the paper's data the
+                         two settings differ by at most 0.009 in r on every evaluation set.
+  ``groups``             participant IDs, one per training recording. Validation folds then keep all
+                         recordings of a participant together (GroupKFold, leave-one-participant-out).
+                         Use it whenever a participant can contribute more than one recording.
 """
 import json
 import pickle
@@ -26,7 +34,7 @@ import numpy as np
 import torch
 from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import KFold, LeaveOneOut
+from sklearn.model_selection import GroupKFold, KFold, LeaveOneGroupOut, LeaveOneOut
 from sklearn.preprocessing import StandardScaler
 
 from .model import AttentionFusionNet
@@ -116,7 +124,7 @@ class TrainedModel:
             parts["ridge"] = rdg.predict(pca.transform(sc.transform(np.hstack([x[k] for k in RIDGE_GROUPS if k in self.use]))))
         if self.llm_ridge is not None:
             parts["llm"] = self.llm_ridge.predict(x["llm"])
-        ens = sum(w * parts[l] for w, l in zip(self.weights, self.legs))
+        ens = sum(w * np.asarray(parts[l], np.float64) for w, l in zip(self.weights, self.legs))
         if return_parts:
             parts["attention"] = np.mean([o[1].cpu().numpy() for o in outs], 0)
             return ens, parts
@@ -148,10 +156,11 @@ class TrainedModel:
                    man.get("info"), device)
 
 
-def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=False, verbose=True):
+def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=True, groups=None, verbose=True):
     """Train the ensemble on ``features`` (dict of arrays, one row per training recording) and MMSE ``y``.
 
-    Nothing outside ``features`` and ``y`` is used, so evaluation cohorts cannot influence any choice.
+    Nothing outside ``features``, ``y`` and ``groups`` is used, so evaluation cohorts cannot influence
+    any choice. See the module docstring for ``fold_scalers`` and ``groups``.
     """
     s = settings or Settings()
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -164,6 +173,16 @@ def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=F
     y = np.asarray(y, np.float32)
     n = len(y)
     assert all(len(v) == n for v in raw.values()), "every feature group needs one row per label"
+    if groups is not None:
+        groups = np.asarray(groups)
+        assert len(groups) == n, "groups needs one participant ID per training recording"
+        n_part = len(np.unique(groups))
+        assert n_part >= s.n_folds, f"only {n_part} participants for {s.n_folds} folds"
+        one_out = lambda X: LeaveOneGroupOut().split(X, groups=groups)
+        k_fold = lambda X: GroupKFold(n_splits=s.n_folds).split(X, groups=groups)
+    else:
+        one_out = LeaveOneOut().split
+        k_fold = KFold(n_splits=s.n_folds, shuffle=True, random_state=s.seed).split
     to_t = lambda a: torch.FloatTensor(np.asarray(a, np.float32)).to(device)
 
     sc = {k: StandardScaler().fit(raw[k]) for k in use}
@@ -177,11 +196,9 @@ def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=F
         f = StandardScaler().fit(raw[k][ti])
         return f.transform(raw[k][ti]).astype(np.float32), f.transform(raw[k][vi]).astype(np.float32)
 
-    loo = LeaveOneOut()
-
     def llm_loo(alpha):
         p = np.zeros(n)
-        for ti, vi in loo.split(tr["llm"]):
+        for ti, vi in one_out(tr["llm"]):
             a, b = fold_view("llm", ti, vi)
             p[vi] = Ridge(alpha=alpha).fit(a, y[ti]).predict(b)
         return p
@@ -199,7 +216,7 @@ def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=F
     nets = [_train_net(i, dims, [to_t(tr[k]) for k in use], to_t(y), s, device) for i in range(s.n_seeds)]
 
     oof = {"attn": np.zeros(n)}
-    for ti, vi in KFold(n_splits=s.n_folds, shuffle=True, random_state=s.seed).split(tr[use[0]]):
+    for ti, vi in k_fold(tr[use[0]]):
         fv = [fold_view(k, ti, vi) for k in use]
         m_tr, m_va = [to_t(a) for a, _ in fv], [to_t(b) for _, b in fv]
         fp = []
@@ -210,7 +227,7 @@ def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=F
         oof["attn"][vi] = np.mean(fp, 0)
     if has_ridge:                          # refits its own scaler and PCA in every fold
         oof["ridge"] = np.zeros(n)
-        for ti, vi in loo.split(Xr):
+        for ti, vi in one_out(Xr):
             f = StandardScaler().fit(Xr[ti])
             p = PCA(n_components=s.pca_n, random_state=s.seed).fit(f.transform(Xr[ti]))
             oof["ridge"][vi] = Ridge(alpha=s.ridge_alpha).fit(p.transform(f.transform(Xr[ti])), y[ti]) \
@@ -223,8 +240,9 @@ def fit(features, y, use=FOUR_GROUPS, settings=None, device=None, fold_scalers=F
     raw_w, weights = min(_weight_grid(legs), key=lambda w: cv(w[0]))
     weights = tuple(float(w) for w in weights)
     info = dict(n_train=n, oof_rmse=cv(raw_w), llm_alpha=best_a, fold_scalers=bool(fold_scalers),
+                grouped=groups is not None, n_participants=int(len(np.unique(groups))) if groups is not None else None,
                 settings=asdict(s), minutes=(time.time() - t0) / 60)
     if verbose:
-        print(f"trained on {n} recordings, groups {use}: weights {weights}, LLM alpha {best_a}, "
+        print(f"trained on {n} recordings, feature groups {use}: weights {weights}, LLM alpha {best_a}, "
               f"out-of-fold RMSE {info['oof_rmse']:.3f} ({info['minutes']:.1f} min)")
     return TrainedModel(use, sc, nets, weights, legs, ridge, llm_ridge, info, device)

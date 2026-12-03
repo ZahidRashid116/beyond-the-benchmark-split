@@ -41,7 +41,7 @@ with the code here.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Python 3.10
-pip install -r requirements.txt
+pip install -r requirements.txt                         # or requirements-lock.txt for the exact environment
 pip install -e .                                        # makes `import mmse_xcohort` work everywhere
 python -m spacy download en_core_web_sm
 ollama pull llama3.1:8b                                 # only for the LLM ratings
@@ -93,7 +93,9 @@ python scripts/predict.py --model my_model --features features/test.npz --labels
 
 Extraction checks the Hugging Face model revisions and the Ollama model digest against those used in the paper and warns
 on a mismatch (`--hubert-revision` and `--w2v-revision` pin exact versions). Training reads only the training features
-and labels. Features, transcripts and predictions are derived from participants' data: keep them with the data, not in
+and labels. By default it refits the feature scalers inside every validation fold (`--paper-scalers` fits them once on
+the training set, as in the paper). If participants contribute several recordings, add a `participant` column to the
+labels and pass `--participant-column participant`, so that validation folds keep each participant together. Features, transcripts and predictions are derived from participants' data: keep them with the data, not in
 this repository. On the paper's data, the four-group model gives r = 0.510 on the primary Pitt subset and 0.375 on the
 47-participant subset, against 0.503 and 0.368 for the five-group model.
 
@@ -111,8 +113,12 @@ Some ADReSSo arrays the frozen model was trained on (wav2vec2, linguistic and pa
 development code that is not part of this release; `notebooks/extraction.ipynb` explains this at the top. The paper
 reports the original five-group model. Its linguistic block was extracted differently for ADReSSo and for
 the external cohorts, so the four-group model of the previous section is the reference for anyone re-extracting
-features from scratch. `src/mmse_xcohort/train.py` gives the same result as the notebook's `fit_A2` on the same
-features (checked to identical predictions).
+features from scratch. With `fold_scalers=False`, `src/mmse_xcohort/train.py` gives the same result as the notebook's
+`fit_A2` on the same features (checked to identical predictions).
+
+The notebook runs from top to bottom: later sections read result files written by earlier ones, and several sections
+also read intermediate files from the original analysis (listed in `docs/DATA_ACCESS.md`). The standalone scripts above
+need none of them.
 
 ## Intended use
 

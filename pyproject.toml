@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mmse-xcohort"
-version = "1.0.0"
+version = "1.1.0"
 description = "Code for 'Beyond the Benchmark Split' (overlap audit, frozen MMSE model, evaluation checklist)"
 requires-python = ">=3.10"
 license = {text = "MIT"}

@@ -42,7 +42,10 @@ data_root/
     transcripts_test.json                           Whisper transcripts, ADReSSo test
     progression/                                    Task B1 tables, labels and Whisper word timings
     external_features/{pitt,process2}/              the same feature files for the external cohorts
-    revision/                                       results written by the notebook
+    figures/                                        arrays saved by the original figure code (Pitt MMSE in order,
+                                                    PROCESS-2 test mask), read by some later sections
+    revision/                                       results written by the notebook; later sections read files
+                                                    written by earlier ones, so run the notebook top to bottom
 process2_root/
   meta-info.csv                                     PROCESS-2 metadata with MMSE
 ```

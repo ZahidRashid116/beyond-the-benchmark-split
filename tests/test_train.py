@@ -44,8 +44,18 @@ def test_group_options():
     assert five.use == GROUPS
     no_llm = fit(X, y, use=("hub", "pau"), settings=QUICK, device="cpu", verbose=False)
     assert no_llm.legs == ("attn", "ridge") and no_llm.llm_ridge is None
-    fs = fit(X, y, settings=QUICK, device="cpu", fold_scalers=True, verbose=False)
-    assert fs.info["fold_scalers"] is True
+    paper = fit(X, y, settings=QUICK, device="cpu", fold_scalers=False, verbose=False)
+    assert paper.info["fold_scalers"] is False and five.info["fold_scalers"] is True     # default: refit per fold
+
+
+def test_participant_grouped_folds():
+    X, y = data(n=45)
+    part = np.repeat(np.arange(15), 3)                    # 15 participants, 3 recordings each
+    m = fit(X, y, settings=QUICK, device="cpu", groups=part, verbose=False)
+    assert m.info["grouped"] and m.info["n_participants"] == 15
+    one_each = fit(X, y, settings=QUICK, device="cpu", groups=np.arange(45), verbose=False)
+    plain = fit(X, y, settings=QUICK, device="cpu", verbose=False)
+    assert one_each.info["llm_alpha"] == plain.info["llm_alpha"]   # one recording per participant: same LOO
 
 
 def test_command_line_scripts(tmp_path):
@@ -54,8 +64,10 @@ def test_command_line_scripts(tmp_path):
     np.savez(tmp_path / "f.npz", ids=ids, **{k: X[k] for k in FOUR_GROUPS})
     pd.DataFrame({"id": ids, "mmse": y}).to_csv(tmp_path / "lab.csv", index=False)
     run = lambda *a: subprocess.run([sys.executable, *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    pd.DataFrame({"id": ids, "mmse": y, "participant": [f"p{i // 2}" for i in range(len(y))]}).to_csv(
+        tmp_path / "lab.csv", index=False)
     run("scripts/train_model.py", "--features", str(tmp_path / "f.npz"), "--labels", str(tmp_path / "lab.csv"),
-        "--out", str(tmp_path / "model"), "--quick")
+        "--out", str(tmp_path / "model"), "--quick", "--participant-column", "participant")
     out = run("scripts/predict.py", "--model", str(tmp_path / "model"), "--features", str(tmp_path / "f.npz"),
               "--labels", str(tmp_path / "lab.csv"), "--out", str(tmp_path / "p.csv"))
     assert "RMSE=" in out and len(pd.read_csv(tmp_path / "p.csv")) == len(y)

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, the overlap audit or the evaluation checklist, please cite the paper below."
 title: "Beyond the Benchmark Split: code"
-version: 1.0.0
+version: 1.1.0
 license: MIT
 authors:
   - family-names: Sheikh
