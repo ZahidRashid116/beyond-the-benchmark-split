@@ -1,0 +1,166 @@
+{
+ "oor": {
+  "adr_train": {
+   "information_units": [
+    0,
+    33,
+    16.0
+   ],
+   "narrative_completeness": [
+    0,
+    12,
+    14.0
+   ]
+  },
+  "adr_test": {
+   "information_units": [
+    0,
+    15,
+    14.0
+   ],
+   "narrative_completeness": [
+    0,
+    8,
+    18.0
+   ]
+  },
+  "pitt": {
+   "information_units": [
+    0,
+    22,
+    16.0
+   ],
+   "narrative_completeness": [
+    0,
+    9,
+    14.0
+   ]
+  },
+  "p2": {
+   "information_units": [
+    0,
+    58,
+    14.0
+   ],
+   "narrative_completeness": [
+    0,
+    26,
+    14.0
+   ]
+  }
+ },
+ "missing": {
+  "semantic_coherence": 5,
+  "information_units": 5,
+  "lexical_diversity": 5,
+  "sentence_structure": 5,
+  "repetition_perseveration": 5,
+  "topic_maintenance": 5,
+  "temporal_coherence": 5,
+  "word_finding_difficulty": 5,
+  "filler_hedge_frequency": 5,
+  "narrative_completeness": 5,
+  "syntactic_complexity": 5,
+  "estimated_mmse_range": 5
+ },
+ "nonnumeric": {
+  "semantic_coherence": 0,
+  "information_units": 0,
+  "lexical_diversity": 0,
+  "sentence_structure": 0,
+  "repetition_perseveration": 0,
+  "topic_maintenance": 0,
+  "temporal_coherence": 0,
+  "word_finding_difficulty": 0,
+  "filler_hedge_frequency": 0,
+  "narrative_completeness": 0,
+  "syntactic_complexity": 0,
+  "estimated_mmse_range": 0
+ },
+ "results": {
+  "ADReSSo test": {
+   "frozen": [
+    0.7438201696509225,
+    4.398309205895285
+   ],
+   "clipped": [
+    0.7451865890765634,
+    4.39464453466739
+   ],
+   "dr": [
+    0.0013664194256409745,
+    -0.006811457456850872,
+    0.008787206056600277
+   ],
+   "dRMSE": [
+    -0.0036646712278951554,
+    -0.05297383079847566,
+    0.041908269713813194
+   ],
+   "beyond": false
+  },
+  "Pitt primary": {
+   "frozen": [
+    0.5026854593428494,
+    5.480486034597205
+   ],
+   "clipped": [
+    0.48830831460461865,
+    5.5552771700495
+   ],
+   "dr": [
+    -0.014377144738230707,
+    -0.02747521016059936,
+    -0.002365982643986874
+   ],
+   "dRMSE": [
+    0.07479113545229499,
+    0.017791298835701252,
+    0.12900252373541174
+   ],
+   "beyond": false
+  },
+  "PROCESS-2": {
+   "frozen": [
+    0.5000424747716652,
+    3.207947241485352
+   ],
+   "clipped": [
+    0.506381710957299,
+    3.1223144329828854
+   ],
+   "dr": [
+    0.006339236185633812,
+    -0.0057282732758596995,
+    0.0168255822069729
+   ],
+   "dRMSE": [
+    -0.08563280850246668,
+    -0.11977359172633391,
+    -0.05306420875355243
+   ],
+   "beyond": false
+  },
+  "PROCESS-2 test": {
+   "frozen": [
+    0.7144243261460697,
+    3.087674580489539
+   ],
+   "clipped": [
+    0.7325250602845286,
+    2.9519311212513313
+   ],
+   "dr": [
+    0.018100734138458918,
+    -0.003560870542931604,
+    0.02932731256840298
+   ],
+   "dRMSE": [
+    -0.13574345923820763,
+    -0.203440186783481,
+    -0.05690854254112641
+   ],
+   "beyond": false
+  }
+ }
+}

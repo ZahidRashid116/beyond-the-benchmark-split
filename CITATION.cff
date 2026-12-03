@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, the overlap audit or the evaluation checklist, please cite the paper below."
+title: "Beyond the Benchmark Split: code"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Sheikh
+    given-names: Zahid Rashid
+    affiliation: Michigan State University
+  - family-names: Mathur
+    given-names: Aarush
+    affiliation: Michigan State University
+  - family-names: Butsana
+    given-names: Emmanuel ZE
+    affiliation: Michigan State University
+  - family-names: Khan
+    given-names: Umar Ali
+    affiliation: Michigan State University
+  - family-names: Yazdi
+    given-names: Navid
+    affiliation: Michigan State University
+preferred-citation:
+  type: article
+  title: "Beyond the Benchmark Split: Participant Overlap, Cross-Cohort Generalization, and Test-Set Selection in Speech-Based Cognitive Assessment"
+  authors:
+    - family-names: Sheikh
+      given-names: Zahid Rashid
+    - family-names: Mathur
+      given-names: Aarush
+    - family-names: Butsana
+      given-names: Emmanuel ZE
+    - family-names: Khan
+      given-names: Umar Ali
+    - family-names: Yazdi
+      given-names: Navid
+  journal: "IEEE Access"
+  year: 2026
+  notes: "Under review"

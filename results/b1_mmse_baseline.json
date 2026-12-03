@@ -1,0 +1,53 @@
+{
+  "Baseline MMSE only": {
+    "nested_mean": 0.49902277042435633,
+    "nested_sd": 0.09950054679916134,
+    "official": {
+      "selected": "LR_C1",
+      "threshold": 0.55,
+      "train_loso": 0.6054054054054054,
+      "MeanF1": 0.4074074074074074,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "AUC": 0.5,
+      "TN": 22,
+      "FP": 0,
+      "FN": 10,
+      "TP": 0
+    }
+  },
+  "13 fluency features only": {
+    "nested_mean": 0.6136854318793645,
+    "nested_sd": 0.10304544027108452,
+    "official": {
+      "selected": "LR_C0.01",
+      "threshold": 0.55,
+      "train_loso": 0.6798245614035088,
+      "MeanF1": 0.536231884057971,
+      "sensitivity": 0.3,
+      "specificity": 0.7727272727272727,
+      "AUC": 0.5863636363636364,
+      "TN": 17,
+      "FP": 5,
+      "FN": 7,
+      "TP": 3
+    }
+  },
+  "E3 (13 fluency + MMSE)": {
+    "nested_mean": 0.5957903735461396,
+    "nested_sd": 0.11316574844205977,
+    "official": {
+      "selected": "LR_C0.01",
+      "threshold": 0.55,
+      "train_loso": 0.6798245614035088,
+      "MeanF1": 0.536231884057971,
+      "sensitivity": 0.3,
+      "specificity": 0.7727272727272727,
+      "AUC": 0.5863636363636364,
+      "TN": 17,
+      "FP": 5,
+      "FN": 7,
+      "TP": 3
+    }
+  }
+}

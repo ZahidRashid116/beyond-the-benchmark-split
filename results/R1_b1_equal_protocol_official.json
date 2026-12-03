@@ -1,0 +1,50 @@
+{
+  "13 fluency features | tuned threshold": {
+    "test": 0.536231884057971,
+    "train_loo": 0.6798245614035088,
+    "cfg": "(None, 'LR', 0.01, np.float64(0.55))",
+    "decliners_found": 3
+  },
+  "13 fluency features | fixed 0.5": {
+    "test": 0.5588547189819725,
+    "train_loo": 0.6198859409868585,
+    "cfg": "(None, 'LR', 0.01, 0.5)",
+    "decliners_found": 5
+  },
+  "Luz-style acoustic | tuned threshold": {
+    "test": 0.6190476190476191,
+    "train_loo": 0.5329205366357069,
+    "cfg": "(5, 'LR', 0.01, np.float64(0.45))",
+    "decliners_found": 8
+  },
+  "Luz-style acoustic | fixed 0.5": {
+    "test": 0.6666666666666667,
+    "train_loo": 0.5120320855614974,
+    "cfg": "(5, 'LR', 0.01, 0.5)",
+    "decliners_found": 7
+  },
+  "WavBERT-style | tuned threshold": {
+    "test": 0.6952380952380952,
+    "train_loo": 0.6342469790745653,
+    "cfg": "(10, 'LR', 0.01, np.float64(0.6))",
+    "decliners_found": 4
+  },
+  "WavBERT-style | fixed 0.5": {
+    "test": 0.6666666666666667,
+    "train_loo": 0.6165966386554622,
+    "cfg": "(20, 'LR', 0.01, 0.5)",
+    "decliners_found": 4
+  },
+  "Syed-style BART | tuned threshold": {
+    "test": 0.49090909090909085,
+    "train_loo": 0.7181467181467182,
+    "cfg": "(5, 'LR', 0.1, np.float64(0.65))",
+    "decliners_found": 3
+  },
+  "Syed-style BART | fixed 0.5": {
+    "test": 0.464039408866995,
+    "train_loo": 0.6305830583058306,
+    "cfg": "(5, 'LR', 0.01, 0.5)",
+    "decliners_found": 6
+  }
+}

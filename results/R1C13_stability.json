@@ -1,0 +1,119 @@
+{
+  "stability": {
+    "semantic_coherence": {
+      "icc": 0.9015470554936954,
+      "exact": 88.61111111111111,
+      "rho": 0.8633442143707257,
+      "spread": 0.26666666666666666
+    },
+    "information_units": {
+      "icc": 0.9442616914533871,
+      "exact": 64.72222222222223,
+      "rho": 0.9306701912083163,
+      "spread": 0.8166666666666667
+    },
+    "lexical_diversity": {
+      "icc": 0.916094369156572,
+      "exact": 86.1111111111111,
+      "rho": 0.9083769836558112,
+      "spread": 0.25
+    },
+    "sentence_structure": {
+      "icc": 0.9523627764951218,
+      "exact": 90.97222222222221,
+      "rho": 0.9595478182294848,
+      "spread": 0.18333333333333332
+    },
+    "repetition_perseveration": {
+      "icc": 0.9590717581756169,
+      "exact": 92.50000000000001,
+      "rho": 0.9265745795674016,
+      "spread": 0.15833333333333333
+    },
+    "topic_maintenance": {
+      "icc": 0.9480530818927885,
+      "exact": 84.86111111111111,
+      "rho": 0.9370210561162521,
+      "spread": 0.2916666666666667
+    },
+    "temporal_coherence": {
+      "icc": 0.9340777887923495,
+      "exact": 84.58333333333333,
+      "rho": 0.923668872747836,
+      "spread": 0.2916666666666667
+    },
+    "word_finding_difficulty": {
+      "icc": 0.8334954355430424,
+      "exact": 85.13888888888889,
+      "rho": 0.8675467746537616,
+      "spread": 0.30833333333333335
+    },
+    "filler_hedge_frequency": {
+      "icc": 0.9240326065605973,
+      "exact": 87.5,
+      "rho": 0.9076730246608276,
+      "spread": 0.25833333333333336
+    },
+    "narrative_completeness": {
+      "icc": 0.8739240008090837,
+      "exact": 52.63888888888888,
+      "rho": 0.8606998740587207,
+      "spread": 1.25
+    },
+    "syntactic_complexity": {
+      "icc": 0.8815246764329399,
+      "exact": 80.55555555555554,
+      "rho": 0.8505403431578733,
+      "spread": 0.35
+    },
+    "estimated_mmse_range": {
+      "icc": 0.8941202639578856,
+      "exact": 96.66666666666667,
+      "rho": 0.8920664502489367,
+      "spread": 0.06666666666666667
+    }
+  },
+  "truncation_rates": {
+    "adr_train": {
+      "n": 166,
+      "median_chars": 495.0,
+      "pct_truncated": 4.968944099378882,
+      "median_pct_cut": 7.8831324683679656,
+      "rho_len_mmse": 0.2466197941212149,
+      "trunc_low": 2.666666666666667,
+      "trunc_high": 6.976744186046512,
+      "n_truncated": 8
+    },
+    "adr_test": {
+      "n": 71,
+      "median_chars": 442.0,
+      "pct_truncated": 2.8169014084507045,
+      "median_pct_cut": 11.931608615798142,
+      "rho_len_mmse": 0.23099810226529663,
+      "trunc_low": 4.0,
+      "trunc_high": 2.1739130434782608,
+      "n_truncated": 2
+    },
+    "pitt": {
+      "n": 198,
+      "median_chars": 494.5,
+      "pct_truncated": 2.525252525252525,
+      "median_pct_cut": 18.0327868852459,
+      "rho_len_mmse": -0.07937358624291288,
+      "trunc_low": 1.0,
+      "trunc_high": 4.081632653061225,
+      "n_truncated": 5
+    },
+    "p2": {
+      "n": 174,
+      "median_chars": 568.0,
+      "pct_truncated": 12.068965517241379,
+      "median_pct_cut": 20.52980132450331,
+      "rho_len_mmse": 0.3086330232344037,
+      "trunc_low": 4.166666666666666,
+      "trunc_high": 13.333333333333334,
+      "n_truncated": 21
+    }
+  },
+  "n_fulltext": 36
+}

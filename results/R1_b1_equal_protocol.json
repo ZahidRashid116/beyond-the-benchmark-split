@@ -1,0 +1,34 @@
+{
+  "13 fluency features | tuned threshold": {
+    "mean": 0.6136854318793645,
+    "sd": 0.10252891852084967
+  },
+  "13 fluency features | fixed 0.5": {
+    "mean": 0.5933346300595858,
+    "sd": 0.0930621069673185
+  },
+  "Luz-style acoustic | tuned threshold": {
+    "mean": 0.5264299552516934,
+    "sd": 0.10237305133865877
+  },
+  "Luz-style acoustic | fixed 0.5": {
+    "mean": 0.5401510259447045,
+    "sd": 0.10508684244909189
+  },
+  "WavBERT-style | tuned threshold": {
+    "mean": 0.5362195721104746,
+    "sd": 0.11297310118119998
+  },
+  "WavBERT-style | fixed 0.5": {
+    "mean": 0.5231714027079196,
+    "sd": 0.10133481425150707
+  },
+  "Syed-style BART | tuned threshold": {
+    "mean": 0.5368504539659515,
+    "sd": 0.1253020672816615
+  },
+  "Syed-style BART | fixed 0.5": {
+    "mean": 0.5439670233982795,
+    "sd": 0.11233832945935357
+  }
+}

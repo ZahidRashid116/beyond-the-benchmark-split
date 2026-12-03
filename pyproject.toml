@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmse-xcohort"
+version = "1.0.0"
+description = "Code for 'Beyond the Benchmark Split' (overlap audit, frozen MMSE model, evaluation checklist)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas"]
+
+[project.optional-dependencies]
+model = ["torch", "requests"]
+full = ["torch", "transformers", "librosa", "openai-whisper", "requests", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

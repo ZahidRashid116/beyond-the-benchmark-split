@@ -1,0 +1,43 @@
+# Local settings
+config.yaml
+.env
+*.key
+
+# Data never belongs in this repository (DementiaBank and PROCESS-2 agreements)
+data/
+*.wav
+*.mp3
+*.flac
+*.cha
+transcripts*.json
+*whisper*.json
+*_cache*.json
+*mapping*.csv
+*overlap*.csv
+*mask*.npy
+*disjoint*.json
+*pitt_quality*.csv
+same_speaker*
+*_preds_*.npz
+*pool*.npz
+*emb*.npz
+*hubert_multi*
+*w2v_ml*
+*llm_feats*
+ling_*.npy
+pause_feats*
+pipeline_outputs/
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Figures are produced by the notebook
+figures_revision/
+
+model/frozen_A2/preds_ens_test.npy
+private_backup/
+desktop.ini

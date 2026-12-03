@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install CPU-only dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==2.2.*" "scipy==1.15.*" scikit-learn==1.7.2 "pandas>=2.2" "requests>=2.31" "pytest>=8.0"
+          pip install -e . --no-deps
+      - name: Check that nothing in the repository looks like data or a secret
+        run: python scripts/prepush_check.py
+      - name: Unit tests (synthetic data only)
+        run: pytest -q
+      - name: Synthetic end-to-end demo
+        run: python scripts/demo_synthetic.py

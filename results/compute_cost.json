@@ -1,0 +1,63 @@
+{
+  "n_recordings": 20,
+  "audio_s_mean": 73.767284375,
+  "Whisper large-v3": {
+    "sec_mean": 5.669283219997306,
+    "sec_sd": 3.1714916659054255,
+    "rtf": 0.07919272890645017,
+    "params": 1541570560,
+    "precision": "fp16",
+    "peak_gpu_gb": 9.493076992
+  },
+  "HuBERT-large": {
+    "sec_mean": 0.8848095900015324,
+    "sec_sd": 0.7006431496261781,
+    "rtf": 0.010332561514730627,
+    "params": 315438720,
+    "precision": "fp32",
+    "peak_gpu_gb": 8.978409984
+  },
+  "HuBERT-large (CPU)": {
+    "sec_mean": 3.608543699985603,
+    "sec_sd": 1.1102307583557582,
+    "rtf": 0.1065424238270628,
+    "params": 315438720,
+    "precision": "fp32",
+    "peak_gpu_gb": null
+  },
+  "wav2vec2-large": {
+    "sec_mean": 0.29500509000645253,
+    "sec_sd": 0.07459403677760947,
+    "rtf": 0.004742753024282344,
+    "params": 315428992,
+    "precision": "fp32",
+    "peak_gpu_gb": 2.46277888
+  },
+  "wav2vec2-large (CPU)": {
+    "sec_mean": 2.9810738666565157,
+    "sec_sd": 1.0428898760905216,
+    "rtf": 0.08728203442411815,
+    "params": 315428992,
+    "precision": "fp32",
+    "peak_gpu_gb": null
+  },
+  "Llama 3.1 8B (Ollama)": {
+    "sec_mean": 4.148896255000727,
+    "sec_sd": 0.060507523708333566,
+    "rtf": 0.07705609951384976,
+    "params": 8030000000,
+    "precision": "Q4_K_M",
+    "peak_gpu_gb": 5.280104447,
+    "parameter_size": "8.0B",
+    "tokens_out_mean": 124.0
+  },
+  "Downstream ensemble": {
+    "sec_mean": 0.012558069999795408,
+    "sec_sd": 0.0006995089527201659,
+    "rtf": 0.00023592893427762423,
+    "params": 21947220,
+    "precision": "fp32",
+    "peak_gpu_gb": null
+  },
+  "total_sec_per_recording_gpu": 11.010552225005814
+}

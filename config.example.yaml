@@ -1,0 +1,18 @@
+# Copy to config.yaml (which git ignores) and set the paths for your machine.
+# Paths are read by notebooks/analysis.ipynb; relative paths are relative to the notebooks/ folder.
+
+# Folder that holds the DementiaBank data and the pipeline outputs (layout: docs/DATA_ACCESS.md)
+data_root: /path/to/ResearchZahidDimentiaBank
+
+# Folder that holds the PROCESS-2 release (needs meta-info.csv)
+process2_root: /path/to/PROCESS2_Data
+
+# Frozen Task A2 model shipped with this repository
+model_dir: ../model/frozen_A2
+
+# Folder with the ADReSSo test ground truth (test_results_task2_groundtruth.csv, test_results_task3_groundtruth.csv);
+# only needed by notebooks/extraction.ipynb
+label_dir: /path/to/ResearchZahidDimentiaBank/ADreSSo-Test-Labels
+
+# Optional: folder with ffmpeg binaries if ffmpeg is not on PATH (Whisper needs it); leave empty otherwise
+ffmpeg_bin: ""

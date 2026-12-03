@@ -1,0 +1,6 @@
+group,n,age,female %,educ,dementia %,MMSE,duration s,words,r
+ADReSSo-train duplicates,59,68.7±7.5,63,12.3,69,21.5±5.7,73,106,0.862
+ADReSSo-test duplicates,30,269.8±1082.7,67,12.2,70,21.9±6.2,65,104,0.518
+near-silent,11,66.7±7.4,82,12.8,45,26.4±3.6,61,6,-0.480
+primary (duplicate-free),98,68.8±11.0,67,12.7,61,23.4±6.1,66,91,0.503
+participant-disjoint,47,71.9±13.7,81,12.5,72,22.9±5.8,74,91,0.368

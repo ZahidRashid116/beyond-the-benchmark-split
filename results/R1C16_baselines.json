@@ -1,0 +1,162 @@
+{
+  "HuBERT ridge (all dims, LOO alpha)|ADReSSo test": [
+    0.6635039629906649,
+    4.848527617325206
+  ],
+  "HuBERT ridge (all dims, LOO alpha)|Pitt primary": [
+    0.6006588976959331,
+    5.184714148342867
+  ],
+  "HuBERT ridge (all dims, LOO alpha)|PROCESS-2 174": [
+    0.49924477180348953,
+    3.734196758951907
+  ],
+  "HuBERT ridge (all dims, LOO alpha)|PROCESS-2 test37": [
+    0.6094437895590483,
+    3.8860747885765927
+  ],
+  "HuBERT PCA-50 ridge|ADReSSo test": [
+    0.7026670778677379,
+    4.61321094723012
+  ],
+  "HuBERT PCA-50 ridge|Pitt primary": [
+    0.5968266805491036,
+    5.366558128863375
+  ],
+  "HuBERT PCA-50 ridge|PROCESS-2 174": [
+    0.4340931555165628,
+    4.601046113910861
+  ],
+  "HuBERT PCA-50 ridge|PROCESS-2 test37": [
+    0.509839270110667,
+    5.13179622513813
+  ],
+  "wav2vec2 ridge (all dims, LOO alpha)|ADReSSo test": [
+    0.5599973586313979,
+    5.447455423532287
+  ],
+  "wav2vec2 ridge (all dims, LOO alpha)|Pitt primary": [
+    0.2896389410663401,
+    6.107425759572952
+  ],
+  "wav2vec2 ridge (all dims, LOO alpha)|PROCESS-2 174": [
+    0.32429528524215684,
+    3.789365126365773
+  ],
+  "wav2vec2 ridge (all dims, LOO alpha)|PROCESS-2 test37": [
+    0.5192834286716409,
+    3.776559862666755
+  ],
+  "HuBERT + wav2vec2 PCA-50 ridge|ADReSSo test": [
+    0.7108503342292816,
+    4.592392633150154
+  ],
+  "HuBERT + wav2vec2 PCA-50 ridge|Pitt primary": [
+    0.5704872460631247,
+    5.2229691153095255
+  ],
+  "HuBERT + wav2vec2 PCA-50 ridge|PROCESS-2 174": [
+    0.4299707079355687,
+    4.203993870557594
+  ],
+  "HuBERT + wav2vec2 PCA-50 ridge|PROCESS-2 test37": [
+    0.539519330087588,
+    4.51177202925985
+  ],
+  "Attention branch (frozen)|ADReSSo test": [
+    0.6934960447896714,
+    4.7692057468193765
+  ],
+  "Attention branch (frozen)|Pitt primary": [
+    0.5416615476306166,
+    5.24090998878845
+  ],
+  "Attention branch (frozen)|PROCESS-2 174": [
+    0.4124792556731375,
+    3.16155309015235
+  ],
+  "Attention branch (frozen)|PROCESS-2 test37": [
+    0.6222992871406601,
+    3.2927354374380937
+  ],
+  "PCA-ridge branch (frozen)|ADReSSo test": [
+    0.715650774566519,
+    4.552426127947499
+  ],
+  "PCA-ridge branch (frozen)|Pitt primary": [
+    0.5670662312449184,
+    5.239745320252274
+  ],
+  "PCA-ridge branch (frozen)|PROCESS-2 174": [
+    0.4387198746145878,
+    4.20988572802684
+  ],
+  "PCA-ridge branch (frozen)|PROCESS-2 test37": [
+    0.5628716310781905,
+    4.462776293810461
+  ],
+  "LLM-ridge branch (frozen)|ADReSSo test": [
+    0.5852129423317175,
+    5.2507407136156905
+  ],
+  "LLM-ridge branch (frozen)|Pitt primary": [
+    0.1716347136341886,
+    7.378145243651606
+  ],
+  "LLM-ridge branch (frozen)|PROCESS-2 174": [
+    0.45957120201046964,
+    3.3215894318703234
+  ],
+  "LLM-ridge branch (frozen)|PROCESS-2 test37": [
+    0.7904799490440371,
+    2.5931678662402824
+  ],
+  "Full ensemble (frozen)|ADReSSo test": [
+    0.7438201681703889,
+    4.398309209464255
+  ],
+  "Full ensemble (frozen)|Pitt primary": [
+    0.5026854631152097,
+    5.480486006477589
+  ],
+  "Full ensemble (frozen)|PROCESS-2 174": [
+    0.5000424703227745,
+    3.207947338464498
+  ],
+  "Full ensemble (frozen)|PROCESS-2 test37": [
+    0.7144242969646929,
+    3.0876747496191292
+  ],
+  "Four-group ensemble (refit)|ADReSSo test": [
+    0.7371024588994238,
+    4.455429446521322
+  ],
+  "Four-group ensemble (refit)|Pitt primary": [
+    0.5100080454660014,
+    5.52602786053392
+  ],
+  "Four-group ensemble (refit)|PROCESS-2 174": [
+    0.503996692337853,
+    3.082764110902776
+  ],
+  "Four-group ensemble (refit)|PROCESS-2 test37": [
+    0.7325196861892563,
+    2.9060133523776304
+  ],
+  "Diagnosis oracle (true diagnosis)|ADReSSo test": [
+    0.7724398502175762,
+    4.232295040380813
+  ],
+  "Diagnosis oracle (true diagnosis)|Pitt primary": [
+    0.7669775775387889,
+    4.315835918915426
+  ],
+  "Diagnosis oracle (true diagnosis)|PROCESS-2 174": [
+    0.3812311523593346,
+    4.779437663348654
+  ],
+  "Diagnosis oracle (true diagnosis)|PROCESS-2 test37": [
+    0.34880310375227036,
+    5.223349870320754
+  ]
+}

@@ -1,0 +1,18 @@
+# Versions used for the paper (Supplementary Section S5). Python 3.10, CUDA 12.1.
+numpy==2.2.*
+scipy==1.15.*
+scikit-learn==1.7.2
+pandas>=2.2
+torch==2.5.1
+transformers==4.40.0
+huggingface_hub>=0.23
+librosa==0.11.0
+openai-whisper==20250625
+spacy==3.8.*
+requests>=2.31
+pyyaml>=6.0
+tqdm>=4.66
+matplotlib>=3.8
+pytest>=8.0
+# Not on PyPI: Ollama (https://ollama.com) with `ollama pull llama3.1:8b` (GGUF Q4_K_M, digest 46e0c10c039e),
+# and the spaCy model: python -m spacy download en_core_web_sm

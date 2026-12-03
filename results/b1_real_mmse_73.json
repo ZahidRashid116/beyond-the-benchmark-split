@@ -1,0 +1,14 @@
+{
+  "Baseline MMSE only": {
+    "nested_mean": 0.5343950971289072,
+    "nested_sd": 0.10569504343358503
+  },
+  "13 fluency features only": {
+    "nested_mean": 0.6149185133706874,
+    "nested_sd": 0.1352854871092817
+  },
+  "E3 (13 fluency + MMSE)": {
+    "nested_mean": 0.5935046923645895,
+    "nested_sd": 0.1324646068933233
+  }
+}
